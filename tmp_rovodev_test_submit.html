@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Submit Peminjaman</title>
+</head>
+<body>
+    <h1>Test Submit Peminjaman</h1>
+    <button onclick="testSubmit()">Test Submit</button>
+    <div id="result"></div>
+
+    <script>
+        async function testSubmit() {
+            const data = {
+                judul_buku: "Test Buku",
+                nama_peminjam: "Test User",
+                email_peminjam: "test@test.com",
+                user_id: null,
+                tanggal_pinjam: "2025-01-15",
+                tanggal_kembali: "2025-01-22"
+            };
+
+            try {
+                const response = await fetch('/api?action=submit-peminjaman', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                document.getElementById('result').innerHTML = 
+                    '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+                console.log('Response:', result);
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    '<pre style="color:red">Error: ' + error.message + '</pre>';
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
